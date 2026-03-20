@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Домен атаулары және түрлері</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #4A90E2;
+            --secondary-color: #9013FE;
+            --text-dark: #2C3E50;
+            --text-light: #FFFFFF;
+            --glass-bg: rgba(255, 255, 255, 0.15);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --hover-color: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+        }
+
+        .background-image {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border-radius: 20px;
+            padding: 35px;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Start Screen */
+        #start-screen {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        #start-screen h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        #start-screen p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+        }
+
+        /* Quiz Screen */
+        #quiz-screen {
+            display: none;
+        }
+
+        .question-image-container {
+            height: 220px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .question-image-container:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        .question-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .question-image-container:hover img {
+            transform: scale(1.05);
+        }
+
+        #question-number {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            opacity: 0.9;
+            font-weight: 600;
+        }
+
+        h2#question-text {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        ul li label {
+            display: block;
+            padding: 18px 20px;
+            margin-bottom: 12px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            font-weight: 600;
+        }
+
+        ul li label:hover {
+            background: var(--hover-color);
+            transform: translateX(10px);
+            border-color: rgba(255,255,255,0.5);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        input[type="radio"] { 
+            display: none; 
+        }
+
+        input[type="radio"]:checked + label {
+            background: #00E676;
+            color: black;
+            transform: translateX(5px);
+            border-color: #00E676;
+            box-shadow: 0 5px 15px rgba(0,230,118,0.4);
+        }
+
+        /* Buttons */
+        .btn-primary {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #FF9500, #FFB347);
+            border: none;
+            border-radius: 12px;
+            margin-top: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255,149,0,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255,149,0,0.6);
+            background: linear-gradient(135deg, #FFB347, #FF9500);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        /* Results Screen */
+        #results-screen {
+            display: none;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        #results-screen h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 800;
+            margin: 30px 0;
+            background: rgba(255,255,255,0.2);
+            padding: 30px;
+            border-radius: 20px;
+            display: inline-block;
+            min-width: 200px;
+        }
+
+        .score-message {
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #00E676, #00C853);
+            transition: width 0.5s ease;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .glass-panel {
+                padding: 25px;
+            }
+            
+            .score-display {
+                font-size: 3rem;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="background-image"></div>
+
+<div class="app-container">
+    <header>
+        <h1>Домен атаулары</h1>
+        <p>Тест (20 сұрақ)</p>
+    </header>
+
+    <main id="quiz-container" class="glass-panel">
+
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <h2>📚 Домен атаулары және түрлері</h2>
+            <p>Бұл тестте сіз домен атаулары, DNS жүйесі және интернет технологиялары туралы біліміңізді тексересіз.</p>
+            <p><strong>20 сұрақ • 4 нұсқа • 1 дұрыс жауап</strong></p>
+            <button id="start-btn" class="btn-primary">Тест тапсыруды бастау</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen">
+            <div id="question-number"></div>
+
+            <div class="question-image-container">
+                <img id="question-image" alt="Question image">
+            </div>
+
+            <h2 id="question-text"></h2>
+
+            <ul>
+                <li><input type="radio" name="answer" id="a"><label for="a" id="a_text"></label></li>
+                <li><input type="radio" name="answer" id="b"><label for="b" id="b_text"></label></li>
+                <li><input type="radio" name="answer" id="c"><label for="c" id="c_text"></label></li>
+                <li><input type="radio" name="answer" id="d"><label for="d" id="d_text"></label></li>
+            </ul>
+
+            <button id="submit" class="btn-primary">Келесі</button>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen">
+            <h2>🎉 Тест аяқталды!</h2>
+            <div class="score-display">
+                <span id="final-score">0</span>/20
+            </div>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="score-message" class="score-message"></p>
+            <button onclick="location.reload()" class="btn-primary">Қайта бастау</button>
+        </div>
+
+    </main>
+</div>
+
+<script>
+
+const img1 = "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=80";
+const img2 = "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=600&q=80";
+const img3 = "https://images.unsplash.com/photo-1581091870627-3c3a9c4d3f2d?auto=format&fit=crop&w=600&q=80";
+const img4 = "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80";
+
+const quizData = [
+{question:"Домен атауы дегеніміз не?",a:"IP адрес",b:"Сайттың атауы",c:"Сервер",d:"Протокол",correct:"b",image:img1},
+{question:"DNS не істейді?",a:"Код жазады",b:"IP табады",c:"Сайт салады",d:"Дизайн жасайды",correct:"b",image:img2},
+{question:".com деген не?",a:"Ұлттық",b:"Коммерциялық",c:"Білім",d:"Жеке",correct:"b",image:img3},
+{question:".kz домені:",a:"Қазақстан",b:"АҚШ",c:"Еуропа",d:"Азия",correct:"a",image:img4},
+{question:"URL құрамына не кіреді?",a:"Протокол",b:"Домен",c:"Жол",d:"Барлығы",correct:"d",image:img1},
+{question:"www деген:",a:"Сервер",b:"Поддомен",c:"IP",d:"Файл",correct:"b",image:img2},
+{question:"IP адрес:",a:"Сан",b:"Атау",c:"Файл",d:"Код",correct:"a",image:img3},
+{question:"Хостинг:",a:"Сайт сақтау",b:"Домен",c:"Код",d:"URL",correct:"a",image:img4},
+{question:"TLD деген:",a:"Басы",b:"Соңы",c:"Сервер",d:"Код",correct:"b",image:img1},
+{question:"google.com ішінде google:",a:"TLD",b:"2 деңгей",c:"IP",d:"DNS",correct:"b",image:img2},
+{question:"DNS толық атауы:",a:"Domain Name System",b:"Data System",c:"Network",d:"Code",correct:"a",image:img3},
+{question:"Subdomain:",a:"mail.google.com",b:"google.com",c:".com",d:"IP",correct:"a",image:img4},
+{question:"Регистратор:",a:"Домен сатушы",b:"Кодер",c:"Дизайнер",d:"Провайдер",correct:"a",image:img1},
+{question:"Домен қанша деңгей:",a:"1",b:"2",c:"Шексіз",d:"3",correct:"c",image:img2},
+{question:".edu:",a:"Бизнес",b:"Білім",c:"Ойын",d:"Жеке",correct:"b",image:img3},
+{question:".gov:",a:"Жеке",b:"Мемлекет",c:"Бизнес",d:"Білім",correct:"b",image:img4},
+{question:"Домен мысалы:",a:"192.168",b:"google.com",c:"index.html",d:"http",correct:"b",image:img1},
+{question:"Доменнің мақсаты:",a:"Сақтау",b:"Есте сақтау",c:"Код",d:"Жылдамдық",correct:"b",image:img2},
+{question:"DNS байланысы:",a:"IP",b:"Файл",c:"Код",d:"Сервер",correct:"a",image:img3},
+{question:"Домен түрі:",a:".com",b:"HTML",c:"CSS",d:"JS",correct:"a",image:img4}
+];
+
+let current = 0;
+let score = 0;
+
+const startScreen = document.getElementById("start-screen");
+const quizScreen = document.getElementById("quiz-screen");
+const resultsScreen = document.getElementById("results-screen");
+const startBtn = document.getElementById("start-btn");
+
+const qNumber = document.getElementById("question-number");
+const qText = document.getElementById("question-text");
+const qImg = document.getElementById("question-image");
+const submitBtn = document.getElementById("submit");
+
+// Start button click handler
+startBtn.addEventListener("click", function() {
+    startScreen.style.display = "none";
+    quizScreen.style.display = "block";
+    load();
+});
+
+function load(){
+    const q = quizData[current];
+    qNumber.innerText = `Сұрақ ${current + 1} / ${quizData.length}`;
+    qText.innerText = q.question;
+    qImg.src = q.image;
+    document.getElementById("a_text").innerText = q.a;
+    document.getElementById("b_text").innerText = q.b;
+    document.getElementById("c_text").innerText = q.c;
+    document.getElementById("d_text").innerText = q.d;
+    
+    // Clear previous selection
+    document.querySelectorAll("input[type='radio']").forEach(el => el.checked = false);
+    
+    // Update button text for last question
+    if(current === quizData.length - 1) {
+        submitBtn.innerText = "Аяқтау";
+    } else {
+        submitBtn.innerText = "Келесі";
+    }
+}
+
+function getAnswer(){
+    let ans;
+    document.querySelectorAll("input[type='radio']").forEach(el=>{
+        if(el.checked) ans = el.id;
+    });
+    return ans;
+}
+
+submitBtn.onclick = function(){
+    const ans = getAnswer();
+    if(!ans) {
+        alert("Жауап таңдаңыз!");
+        return;
+    }
+
+    if(ans === quizData[current].correct) {
+        score++;
+    }
+
+    current++;
+
+    if(current < quizData.length){
+        load();
+    } else {
+        showResults();
+    }
+}
+
+function showResults() {
+    quizScreen.style.display = "none";
+    resultsScreen.style.display = "block";
+    
+    const finalScore = document.getElementById("final-score");
+    const scoreMessage = document.getElementById("score-message");
+    const progressFill = document.getElementById("progress-fill");
+    
+    // Animate score
+    let displayScore = 0;
+    const interval = setInterval(() => {
+        if(displayScore >= score) {
+            clearInterval(interval);
+        } else {
+            displayScore++;
+            finalScore.innerText = displayScore;
+        }
+    }, 100);
+    
+    finalScore.innerText = score;
+    
+    // Update progress bar
+    const percentage = (score / quizData.length) * 100;
+    progressFill.style.width = percentage + "%";
+    
+    // Set message based on score
+    if(score === 20) {
+        scoreMessage.innerText = "🏆 Тамаша! Сіз барлық сұрақтарға дұрыс жауап бердіңіз!";
+        scoreMessage.style.color = "#00E676";
+    } else if(score >= 15) {
+        scoreMessage.innerText = "👏 Жақсы нәтиже! Сіз тақырыпты жақсы меңгердіңіз!";
+        scoreMessage.style.color = "#FFB347";
+    } else if(score >= 10) {
+        scoreMessage.innerText = "📚 Жақсы, бірақ әлі де оқу керек. Тағы да қайталаңыз!";
+        scoreMessage.style.color = "#FFD93D";
+    } else {
+        scoreMessage.innerText = "💪 Көбірек оқып, қайтадан тапсырыңыз. Сәттілік!";
+        scoreMessage.style.color = "#FF6B6B";
+    }
+}
+
+</script>
+
+</body>
+</html>
